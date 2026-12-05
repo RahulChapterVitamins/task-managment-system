@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils/cn";
 import { signOut } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { OPEN_PALETTE_EVENT } from "@/components/layout/command-palette";
+import { Search } from "lucide-react";
 
 type SidebarProps = {
   userEmail?: string | null;
@@ -18,7 +20,7 @@ export function Sidebar({ userEmail, onNavigate }: SidebarProps) {
   const displayName = userEmail?.split("@")[0] ?? "User";
 
   return (
-    <aside className="flex h-full w-full flex-col overflow-hidden border-r border-border bg-card">
+    <aside className="flex h-full w-full flex-col overflow-hidden border-r border-border mac-vibrancy">
       <div className="shrink-0 border-b border-border px-4 py-5">
         <div className="flex items-center justify-between gap-2">
           <p className="font-display text-lg font-semibold tracking-tight text-primary">
@@ -29,7 +31,22 @@ export function Sidebar({ userEmail, onNavigate }: SidebarProps) {
         <p className="mt-2 truncate text-sm text-muted">Welcome, {displayName}</p>
       </div>
 
-      <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3">
+      <div className="shrink-0 px-3 pt-3">
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.();
+            window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
+          }}
+          className="flex w-full items-center gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-sm text-muted hover:text-foreground"
+        >
+          <Search className="h-4 w-4" />
+          <span className="flex-1 text-left">Quick actions</span>
+          <kbd className="text-xs">⌘K</kbd>
+        </button>
+      </div>
+
+      <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-3">
         {mainNav.map(({ label, href, icon: Icon, match }) => {
           const isActive = match ? match(pathname) : pathname === href;
 
@@ -39,7 +56,7 @@ export function Sidebar({ userEmail, onNavigate }: SidebarProps) {
               href={href}
               onClick={onNavigate}
               className={cn(
-                "flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-sm font-medium motion-safe:transition-all",
+                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium motion-safe:transition-all",
                 isActive
                   ? "nav-active-pill shadow-sm"
                   : "text-muted hover:bg-card-hover hover:text-foreground"

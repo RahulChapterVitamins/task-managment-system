@@ -3,11 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { mainNav } from "@/lib/navigation";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils/cn";
+import { CommandPalette, OPEN_PALETTE_EVENT } from "@/components/layout/command-palette";
 
 type AppShellClientProps = {
   userEmail?: string | null;
@@ -18,12 +19,9 @@ type AppShellClientProps = {
 export function AppShellClient({ userEmail, children, modal }: AppShellClientProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const hideSidebar = pathname === "/";
 
   return (
     <div className="min-h-screen min-w-0 overflow-x-hidden bg-background">
-      {!hideSidebar && (
-        <>
           <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">
             <Sidebar userEmail={userEmail} />
           </aside>
@@ -45,17 +43,9 @@ export function AppShellClient({ userEmail, children, modal }: AppShellClientPro
           >
             <Sidebar userEmail={userEmail} onNavigate={() => setOpen(false)} />
           </aside>
-        </>
-      )}
 
-      <div
-        className={cn(
-          "flex min-h-screen min-w-0 flex-col",
-          !hideSidebar && "lg:pl-64"
-        )}
-      >
-        {!hideSidebar && (
-          <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-border bg-card px-4 py-3 lg:hidden">
+      <div className="flex min-h-screen min-w-0 flex-col lg:pl-64">
+          <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-border mac-vibrancy px-4 py-3 lg:hidden">
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -67,15 +57,22 @@ export function AppShellClient({ userEmail, children, modal }: AppShellClientPro
             <Link href="/" className="flex-1 font-display text-base font-semibold tracking-tight text-primary">
               TaskFlow
             </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+              aria-label="Quick actions"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted"
+            >
+              <Search className="h-4 w-4" />
+            </button>
             <ThemeToggle compact />
           </div>
-        )}
-        <main className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">{children}</main>
+        <main className="flex min-w-0 flex-1 flex-col pb-24 lg:pb-0">{children}</main>
       </div>
 
       <nav
         aria-label="Quick navigation"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="mac-vibrancy fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-30 flex overflow-hidden rounded-2xl border border-border shadow-2xl lg:hidden"
       >
         {mainNav
           .filter((item) => item.label !== "Monthly Progress")
@@ -99,6 +96,7 @@ export function AppShellClient({ userEmail, children, modal }: AppShellClientPro
       </nav>
 
       {modal}
+      <CommandPalette />
     </div>
   );
 }

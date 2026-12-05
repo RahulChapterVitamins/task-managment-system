@@ -1,46 +1,46 @@
 @import "tailwindcss";
 
-/* "Skyline" — light blue dark mode */
+/* macOS dark */
 :root,
 [data-theme="dark"] {
-  --background: #0b1320;
-  --foreground: #eef4fc;
-  --card: #121d2f;
-  --card-hover: #1a2a41;
-  --border: #233a52;
-  --border-muted: #30486a;
-  --primary: #5eb3ff;
-  --primary-hover: #3f9ef2;
-  --primary-foreground: #06111f;
-  --accent: #7dd3e0;
-  --muted: #9bb0c9;
-  --success: #5fc48d;
-  --warning: #e8b64f;
-  --danger: #ef6a6a;
-  --surface-glow: rgba(94, 179, 255, 0.1);
-  --nav-active: linear-gradient(90deg, #7dd3e0 0%, #5eb3ff 100%);
-  --overlay: rgba(4, 9, 17, 0.75);
+  --background: #1c1c1e;
+  --foreground: #f5f5f7;
+  --card: #2c2c2e;
+  --card-hover: #3a3a3c;
+  --border: #3d3d40;
+  --border-muted: #545458;
+  --primary: #0a84ff;
+  --primary-hover: #0071e3;
+  --primary-foreground: #ffffff;
+  --accent: #64d2ff;
+  --muted: #a1a1a6;
+  --success: #30d158;
+  --warning: #ffd60a;
+  --danger: #ff453a;
+  --surface-glow: rgba(10, 132, 255, 0.1);
+  --nav-active: #0a84ff;
+  --overlay: rgba(0, 0, 0, 0.55);
 }
 
-/* "Skyline" — light blue mode */
+/* macOS light */
 [data-theme="light"] {
-  --background: #eef6ff;
-  --foreground: #10253f;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
   --card: #ffffff;
-  --card-hover: #e3f0ff;
-  --border: #cfe3f7;
-  --border-muted: #b4d2ee;
-  --primary: #2f80ed;
-  --primary-hover: #1f68cc;
+  --card-hover: #ececf0;
+  --border: #e0e0e5;
+  --border-muted: #c7c7cc;
+  --primary: #0066cc;
+  --primary-hover: #0055b0;
   --primary-foreground: #ffffff;
-  --accent: #0ea5b7;
-  --muted: #5c7693;
-  --success: #2f9e62;
-  --warning: #c17d12;
-  --danger: #d1403f;
-  --surface-glow: rgba(47, 128, 237, 0.08);
-  --nav-active: linear-gradient(90deg, #0ea5b7 0%, #2f80ed 100%);
-  --overlay: rgba(16, 37, 63, 0.45);
+  --accent: #0071a4;
+  --muted: #6e6e73;
+  --success: #1e8e3e;
+  --warning: #9a6700;
+  --danger: #d70015;
+  --surface-glow: rgba(0, 102, 204, 0.08);
+  --nav-active: #0066cc;
+  --overlay: rgba(0, 0, 0, 0.3);
 }
 
 @theme inline {
@@ -58,9 +58,9 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-fraunces);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-geist-sans), system-ui, sans-serif;
 }
 
 html,
@@ -72,7 +72,7 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-geist-sans), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -224,11 +224,22 @@ textarea {
 
 .nav-active-pill {
   background: var(--nav-active);
-  color: #0b0b0c;
+  color: #ffffff;
 }
 
-[data-theme="light"] .nav-active-pill {
-  color: #ffffff;
+@layer components {
+  .mac-surface {
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.06);
+  }
+
+  .mac-vibrancy {
+    background: color-mix(in srgb, var(--card) 72%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

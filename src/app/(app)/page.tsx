@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, CalendarDays, Sun, Target, Timer } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getWorkspaceStats, getDueSoonTasks } from "@/lib/db/tasks";
 import { ContinueTaskCard } from "@/components/tasks/continue-task-card";
-import { DashboardHeader } from "@/components/layout/dashboard-header";
+import { TrackingWidgets } from "@/components/dashboard/tracking-widgets";
 import { Button } from "@/components/ui/button";
 import { formatTimelineDate } from "@/lib/progress";
 import type { Task } from "@/lib/types/database";
@@ -32,8 +32,6 @@ export default async function DashboardPage() {
     <div className="relative flex min-h-full min-w-0 flex-1 flex-col overflow-x-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(94,179,255,0.14),_transparent_42%),radial-gradient(circle_at_bottom,_rgba(125,211,224,0.1),_transparent_40%)]" />
 
-      <DashboardHeader />
-
       <div className="relative z-10 flex min-w-0 flex-1 flex-col px-4 py-5 sm:px-8 sm:py-8">
         <div className="mx-auto w-full max-w-5xl min-w-0 text-center">
           <p className="text-sm text-muted">{getGreeting()},</p>
@@ -46,7 +44,7 @@ export default async function DashboardPage() {
         </div>
 
         <div className="mx-auto mt-5 w-full max-w-5xl min-w-0 space-y-4 sm:mt-8 sm:space-y-6 animate-fade-in">
-          <QuickLinks />
+          <TrackingWidgets />
 
           <ContinueTaskCard />
 
@@ -80,31 +78,6 @@ export default async function DashboardPage() {
       <footer className="relative z-10 border-t border-border/60 px-4 py-3 text-center text-xs text-muted sm:py-4 sm:text-sm">
         Month: {monthLabel}
       </footer>
-    </div>
-  );
-}
-
-function QuickLinks() {
-  const links = [
-    { href: "/today", label: "Today", icon: Sun },
-    { href: "/sessions", label: "Sessions", icon: Timer },
-    { href: "/office", label: "Office", icon: Briefcase },
-    { href: "/personal", label: "Personal", icon: Target },
-    { href: "/monthly", label: "Monthly", icon: CalendarDays },
-  ];
-
-  return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
-      {links.map(({ href, label, icon: Icon }) => (
-        <Link
-          key={href}
-          href={href}
-          className="flex min-w-0 items-center justify-center gap-2 rounded-xl border border-border/80 bg-card/80 px-3 py-2.5 text-sm font-medium text-foreground motion-safe:transition-colors hover:border-primary/40 hover:bg-card sm:py-3"
-        >
-          <Icon className="h-4 w-4 shrink-0 text-accent" />
-          <span className="truncate">{label}</span>
-        </Link>
-      ))}
     </div>
   );
 }

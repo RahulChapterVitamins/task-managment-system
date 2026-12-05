@@ -279,6 +279,144 @@ export type Database = {
         };
         Relationships: [];
       };
+      finance_recurring: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          type: "income" | "expense";
+          amount: number;
+          category: string;
+          day_of_month: number;
+          last_posted_month: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          title: string;
+          type?: "income" | "expense";
+          amount: number;
+          category: string;
+          day_of_month: number;
+          last_posted_month?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          title?: string;
+          type?: "income" | "expense";
+          amount?: number;
+          category?: string;
+          day_of_month?: number;
+          last_posted_month?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      finance_transactions: {
+        Row: {
+          id: string;
+          user_id: string;
+          type: "income" | "expense";
+          amount: number;
+          category: string;
+          note: string | null;
+          occurred_on: string;
+          recurring_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          type: "income" | "expense";
+          amount: number;
+          category: string;
+          note?: string | null;
+          occurred_on: string;
+          recurring_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          type?: "income" | "expense";
+          amount?: number;
+          category?: string;
+          note?: string | null;
+          occurred_on?: string;
+          recurring_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      finance_budgets: {
+        Row: {
+          id: string;
+          user_id: string;
+          category: string;
+          monthly_limit: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          category: string;
+          monthly_limit: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          category?: string;
+          monthly_limit?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      finance_goals: {
+        Row: {
+          id: string;
+          user_id: string;
+          name: string;
+          target_amount: number;
+          saved_amount: number;
+          target_date: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          name: string;
+          target_amount: number;
+          saved_amount?: number;
+          target_date?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          name?: string;
+          target_amount?: number;
+          saved_amount?: number;
+          target_date?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -304,3 +442,7 @@ export type DailyPriority = Tables<"daily_priorities">;
 export type Session = Tables<"sessions">;
 export type SessionItem = Tables<"session_items">;
 export type SessionLinkedTask = Tables<"session_linked_tasks">;
+export type FinanceTransaction = Tables<"finance_transactions">;
+export type FinanceBudget = Tables<"finance_budgets">;
+export type FinanceGoal = Tables<"finance_goals">;
+export type FinanceRecurring = Tables<"finance_recurring">;

@@ -5,6 +5,7 @@ import {
   CalendarDays,
   Sun,
   Timer,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -45,6 +46,12 @@ export const mainNav: NavItem[] = [
     href: "/personal",
     icon: Target,
     match: (pathname) => pathname.startsWith("/personal"),
+  },
+  {
+    label: "Finance",
+    href: "/finance",
+    icon: Wallet,
+    match: (pathname) => pathname.startsWith("/finance"),
   },
   {
     label: "Monthly Progress",
