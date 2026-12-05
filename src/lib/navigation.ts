@@ -6,6 +6,7 @@ import {
   Sun,
   Timer,
   Wallet,
+  LayoutList,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,6 +18,12 @@ export type NavItem = {
 };
 
 export const mainNav: NavItem[] = [
+  {
+    label: "My Day",
+    href: "/day",
+    icon: LayoutList,
+    match: (pathname) => pathname === "/day",
+  },
   {
     label: "Today",
     href: "/today",

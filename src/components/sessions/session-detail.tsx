@@ -623,22 +623,14 @@ function SessionItemRow({
           )}
         </div>
 
-        {!isParent && (
-          <button
-            type="button"
-            onClick={handleToggle}
-            className="hidden rounded-md px-2 py-1 text-xs text-muted hover:bg-card sm:inline"
-          >
-            {isDone ? "Undo" : "Done"}
-          </button>
-        )}
-
         <button
           type="button"
           onClick={() => setAddOpen(true)}
-          className="rounded-md px-2 py-2 text-xs text-accent hover:bg-card sm:py-1"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-muted hover:bg-card hover:text-accent sm:h-8 sm:w-8"
+          aria-label={`Add child task to ${node.title}`}
+          title="Add child task"
         >
-          + Child
+          <Plus className="h-4 w-4" />
         </button>
         <button
           type="button"

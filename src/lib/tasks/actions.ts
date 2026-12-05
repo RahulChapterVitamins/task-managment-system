@@ -31,6 +31,7 @@ function revalidateTaskPaths(workspace: Workspace, taskId: string) {
   revalidatePath("/");
   revalidatePath("/monthly");
   revalidatePath("/today");
+  revalidatePath("/day");
 }
 
 function revalidateWorkspacePaths(workspace: Workspace) {
@@ -38,6 +39,7 @@ function revalidateWorkspacePaths(workspace: Workspace) {
   revalidatePath("/");
   revalidatePath("/monthly");
   revalidatePath("/today");
+  revalidatePath("/day");
 }
 
 export async function createTaskAction(

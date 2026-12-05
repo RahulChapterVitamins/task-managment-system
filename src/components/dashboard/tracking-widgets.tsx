@@ -7,11 +7,9 @@ import { formatMoney, todayIST } from "@/lib/finance/format";
 export async function TrackingWidgets() {
   const today = todayIST();
   const month = today.slice(0, 7);
-  // Same date rule as the Today page, so both show the same priorities.
-  const taskDate = new Date().toISOString().slice(0, 10);
 
   const [tasks, money] = await Promise.all([
-    Promise.all([getDailyPriorities(taskDate), getIncompleteDailyTaskIds(taskDate), getTodayStreak(taskDate)]).catch(() => null),
+    Promise.all([getDailyPriorities(today), getIncompleteDailyTaskIds(today), getTodayStreak(today)]).catch(() => null),
     Promise.all([getTransactions(month, month), getBudgets()]).catch(() => null),
   ]);
 
@@ -27,7 +25,7 @@ export async function TrackingWidgets() {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       <Widget
-        href="/today"
+        href="/day"
         label={tasks ? `Today’s priorities · ${tasks[2]} day streak` : "Today’s priorities"}
         value={tasks ? `${done} / ${planned} done` : "Unavailable"}
         percent={planned ? Math.round((done / planned) * 100) : 0}

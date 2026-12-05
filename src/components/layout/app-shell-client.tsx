@@ -75,7 +75,8 @@ export function AppShellClient({ userEmail, children, modal }: AppShellClientPro
         className="mac-vibrancy fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-30 flex overflow-hidden rounded-2xl border border-border shadow-2xl lg:hidden"
       >
         {mainNav
-          .filter((item) => item.label !== "Monthly Progress")
+          // Today and Sessions are combined in My Day on small screens.
+          .filter((item) => !["/monthly", "/today", "/sessions"].includes(item.href))
           .map(({ label, href, icon: Icon, match }) => {
             const isActive = match ? match(pathname) : pathname === href;
 

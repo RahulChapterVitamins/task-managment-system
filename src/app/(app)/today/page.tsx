@@ -5,6 +5,7 @@ import {
   getTodayTasksWithProgress,
 } from "@/lib/db/queries";
 import { getTodayStreak } from "@/lib/db/daily";
+import { todayIST } from "@/lib/finance/format";
 
 type TodayPageProps = {
   searchParams: Promise<{ date?: string }>;
@@ -15,7 +16,7 @@ function resolveDate(input?: string) {
     return input.slice(0, 10);
   }
 
-  return new Date().toISOString().slice(0, 10);
+  return todayIST();
 }
 
 export default async function TodayPage({ searchParams }: TodayPageProps) {

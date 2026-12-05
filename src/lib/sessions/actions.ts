@@ -25,6 +25,7 @@ export type SessionActionState = {
 
 function revalidateSessions(sessionId?: string) {
   revalidatePath("/sessions");
+  revalidatePath("/day");
   if (sessionId) {
     revalidatePath(`/sessions/${sessionId}`);
   }
